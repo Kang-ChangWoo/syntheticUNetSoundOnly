@@ -1,0 +1,24 @@
+# Test Settings
+mode: test
+experiment_name: soundspaces_echoes_erp_v2 # Must match training experiment_name
+# Override full checkpoint dir: +mode.experiment_name_full=unet_256_soundspaces_BS256_Lr0.001_AdamW_...
+
+eval_on: test  # 'test' or 'val'
+checkpoints: best  # 'best' or epoch number (e.g. 10, 50)
+criterion: L1
+stat_dir: ./eval/
+
+# Parameters for experiment name construction (must match training run)
+batch_size: 1  # Test batch size (can differ from training)
+train_batch_size: 256  # Training batch size — used to reconstruct checkpoint dir name
+learning_rate: 0.001  # Must match training
+optimizer: AdamW  # Must match training
+
+num_threads: 4
+
+# Visualization: 0=skip, -1=all, N=every Nth sample
+# Override at CLI: mode.vis_every=-1 for all, mode.vis_every=0 to skip
+vis_every: 100
+
+# SH5 histogram plots: 0=skip, -1=all, N=every Nth sample (V2 only)
+hist_every: 500

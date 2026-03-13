@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+/logs/
+/checkpoints/
+/output/
+/outputs/
+*.log
+*.pth
+*.pkl
+*.egg-info/

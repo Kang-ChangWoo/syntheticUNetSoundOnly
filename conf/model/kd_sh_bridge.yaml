@@ -1,0 +1,7 @@
+name: kd_sh_bridge
+generator: unet_256
+n_sh: 4
+d_model: 256
+n_heads: 8
+lam_sh_gt: 0.1
+lam_sh_bridge: 0.1

@@ -1,0 +1,5 @@
+name: depth_sh_crossattn
+generator: unet_256
+sh_dim: 4
+d_model: 256
+n_heads: 8

@@ -1,0 +1,6 @@
+name: crossattn_fusion_v2
+generator: unet_256  # unet_256 or unet_128
+sh_dim: 4            # FOA = 4 channels (W, X, Y, Z)
+d_model: 256
+n_heads: 8
+film_hidden: 64

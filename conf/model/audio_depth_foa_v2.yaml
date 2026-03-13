@@ -1,0 +1,25 @@
+name: audio_depth_foa_v2
+generator: unet_256  # unet_128 | unet_256
+
+# SH branch hyper-parameters
+proj_dim: 128        # Dimensionality of SH latent embedding
+foa_dim: 4           # Number of guided FOA coefficients (W, Y, Z, X)
+sh_order: 5          # SH order (36 total coefficients for order 5)
+
+# DeepScaleShift MLP: maps SH coeffs from energy to depth domain
+scale_shift_hidden: 256    # Hidden dimension (wider than V1's 128)
+scale_shift_layers: 4      # Number of hidden layers (deeper than V1's 2)
+
+# Multi-task loss weights
+depth_weight: 1.0    # Weight for depth loss
+foa_weight: 0.1      # Weight for FOA loss (guided channels only)
+foa_use_cosine: True # Use cosine similarity in FOA loss
+foa_cosine_weight: 0.1  # Weight of cosine term within FOA loss
+latent_reg_weight: 0.0  # L2 regularisation on SH latent (0 = disabled)
+
+# Histogram alignment: cross-modal comparison between
+# SH5 energy map (DeepScaleShift-ed) and SH5-projected depth map
+hist_weight: 0.1     # Weight for histogram alignment loss (0 = disabled)
+
+# FOA freeze warmup: train depth-only for first N epochs, then unfreeze SH branch
+foa_freeze_epochs: 20 # Number of epochs to freeze SH branch (0 = disabled)

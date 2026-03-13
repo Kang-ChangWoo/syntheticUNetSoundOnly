@@ -1,0 +1,5 @@
+name: crossattn_fusion_v3
+generator: unet_256
+sh_dim: 4
+film_hidden: 64
+lam_coeff_dir: 0.1

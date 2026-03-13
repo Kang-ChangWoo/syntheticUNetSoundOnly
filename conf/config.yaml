@@ -1,0 +1,15 @@
+
+defaults:
+  - dataset: soundspaces
+  - mode: train
+  - model: unet_baseline
+  - _self_
+
+
+# Hydra settings — disable output directory creation so CWD stays at project root
+hydra:
+    run:
+        dir: .
+    output_subdir: null
+
+
